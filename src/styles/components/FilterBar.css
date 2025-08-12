@@ -1,0 +1,307 @@
+/* Filter Bar Container */
+.filter-bar {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  margin-bottom: var(--space-6);
+}
+
+.filter-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  gap: var(--space-6);
+}
+
+/* Status Filter Buttons */
+.filter-bar-status {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.filter-status-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-full);
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+}
+
+.filter-status-btn:hover {
+  border-color: var(--primary-500);
+  color: var(--primary-500);
+  background-color: var(--primary-100);
+}
+
+.filter-status-btn.active {
+  background-color: var(--primary-500);
+  border-color: var(--primary-500);
+  color: var(--text-inverse);
+}
+
+.filter-status-btn:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.filter-status-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  background-color: var(--gray-200);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+  transition: var(--transition-base);
+}
+
+.filter-status-btn.active .filter-status-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-inverse);
+}
+
+/* Filter Controls */
+.filter-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filter-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-select {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  transition: var(--transition-base);
+  cursor: pointer;
+  min-width: 120px;
+
+  /* Custom dropdown arrow */
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  appearance: none;
+}
+
+.filter-select:hover {
+  border-color: var(--primary-500);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: var(--focus-ring);
+}
+
+/* Clear Button */
+.filter-clear-btn {
+  margin-left: var(--space-2);
+  opacity: 0.8;
+}
+
+.filter-clear-btn:hover {
+  opacity: 1;
+}
+
+/* Filter Active Indicator */
+.filter-bar.has-active-filters::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-500), var(--info));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.filter-bar {
+  position: relative;
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+  .filter-bar-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .filter-bar-status {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-status-btn {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .filter-bar-controls {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  .filter-select {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .filter-clear-btn {
+    margin-left: 0;
+    align-self: center;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .filter-bar-container {
+    gap: var(--space-4);
+  }
+
+  .filter-bar-controls {
+    gap: var(--space-3);
+  }
+
+  .filter-select {
+    min-width: 100px;
+  }
+}
+
+/* Keyboard Navigation Indicators */
+.filter-status-btn[data-shortcut]::after {
+  content: attr(data-shortcut);
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--gray-600);
+  color: var(--text-inverse);
+  font-size: 0.625rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+
+.filter-bar:hover .filter-status-btn[data-shortcut]::after {
+  opacity: 0.7;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .filter-status-btn {
+    border-width: 2px;
+  }
+
+  .filter-select {
+    border-width: 2px;
+  }
+
+  .filter-status-btn.active {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .filter-status-btn,
+  .filter-select,
+  .filter-status-count {
+    transition: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .filter-bar {
+    display: none;
+  }
+}
+
+/* Loading State */
+.filter-bar.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.filter-bar.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem 0 0 -0.75rem;
+  border: 2px solid var(--gray-300);
+  border-top: 2px solid var(--primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Tooltip for Shortcuts */
+.filter-status-btn[title]:hover::before {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0.5rem;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--gray-900);
+  color: var(--text-inverse);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  z-index: var(--z-tooltip);
+  opacity: 0;
+  animation: tooltipFadeIn 0.2s ease-in-out forwards;
+}
+
+@keyframes tooltipFadeIn {
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,341 @@
+/* Task Item Container */
+.task-item {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3);
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item:hover {
+  box-shadow: var(--shadow-medium);
+  border-color: var(--border-primary);
+}
+
+.task-item:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-color: var(--primary-500);
+}
+
+/* Priority left border */
+.task-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--gray-300);
+}
+
+.task-item-priority-high::before {
+  background-color: var(--priority-high);
+}
+
+.task-item-priority-medium::before {
+  background-color: var(--priority-medium);
+}
+
+.task-item-priority-low::before {
+  background-color: var(--priority-low);
+}
+
+/* Task Item Layout */
+.task-item-container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  align-items: flex-start;
+}
+
+/* Checkbox Area */
+.task-item-checkbox-area {
+  display: flex;
+  align-items: flex-start;
+  padding-top: var(--space-1);
+}
+
+.task-item-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.task-item-checkbox:checked {
+  background-color: var(--primary-500);
+  border-color: var(--primary-500);
+}
+
+.task-item-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.task-item-checkbox:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.task-item-checkbox-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Content Area */
+.task-item-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.task-item-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2) 0;
+  line-height: var(--line-height-snug);
+  word-wrap: break-word;
+}
+
+.task-item-description {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-3) 0;
+  line-height: var(--line-height-normal);
+  word-wrap: break-word;
+}
+
+/* Metadata Row */
+.task-item-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.task-item-due-date,
+.task-item-created {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.task-item-icon {
+  font-size: var(--font-size-sm);
+}
+
+/* Due Date States */
+.task-item-due-date {
+  color: var(--text-secondary);
+}
+
+.task-item-due-today .task-item-due-date {
+  color: var(--warning);
+  font-weight: var(--font-weight-medium);
+}
+
+.task-item-due-soon .task-item-due-date {
+  color: var(--info);
+}
+
+.task-item-overdue .task-item-due-date {
+  color: var(--error);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Actions Area */
+.task-item-actions {
+  display: flex;
+  gap: var(--space-2);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.task-item:hover .task-item-actions,
+.task-item:focus .task-item-actions,
+.task-item:focus-within .task-item-actions {
+  opacity: 1;
+}
+
+.task-item-actions .btn {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-sm);
+  min-width: auto;
+}
+
+.task-item-edit {
+  background-color: transparent;
+  color: var(--text-tertiary);
+  border: 1px solid transparent;
+}
+
+.task-item-edit:hover {
+  background-color: var(--gray-100);
+  color: var(--text-primary);
+  border-color: var(--border-primary);
+}
+
+.task-item-delete {
+  background-color: transparent;
+  color: var(--text-tertiary);
+  border: 1px solid transparent;
+}
+
+.task-item-delete:hover {
+  background-color: var(--error-light);
+  color: var(--error-dark);
+  border-color: var(--error);
+}
+
+/* Completed State */
+.task-item-completed {
+  background-color: var(--bg-task-completed);
+  opacity: 0.8;
+}
+
+.task-item-completed .task-item-title {
+  text-decoration: line-through;
+  color: var(--text-completed);
+}
+
+.task-item-completed .task-item-description {
+  color: var(--text-disabled);
+  text-decoration: line-through;
+}
+
+.task-item-completed::before {
+  background-color: var(--success) !important;
+}
+
+/* Overdue State */
+.task-item-overdue {
+  background-color: var(--priority-high-bg);
+  border-color: var(--priority-high);
+}
+
+.task-item-overdue .task-item-title {
+  color: var(--priority-high);
+}
+
+/* Due Today State */
+.task-item-due-today {
+  background-color: var(--priority-medium-bg);
+}
+
+/* Animation for task status changes */
+.task-item {
+  transform: translateX(0);
+  transition: all var(--transition-base);
+}
+
+.task-item.task-completing {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.task-item.task-deleting {
+  transform: scale(0.8);
+  opacity: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+  .task-item-container {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .task-item-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    margin-top: var(--space-2);
+    opacity: 1;
+  }
+
+  .task-item-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .task-item-actions .btn {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Tablet Responsive */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .task-item-container {
+    gap: var(--space-3);
+  }
+
+  .task-item-meta {
+    gap: var(--space-2);
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .task-item {
+    border-width: 2px;
+  }
+
+  .task-item-checkbox {
+    border-width: 3px;
+  }
+
+  .task-item::before {
+    width: 6px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .task-item,
+  .task-item-actions,
+  .task-item-checkbox {
+    transition: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .task-item {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .task-item-actions {
+    display: none;
+  }
+
+  .task-item::before {
+    display: none;
+  }
+}

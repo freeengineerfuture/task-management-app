@@ -1,0 +1,200 @@
+/* Task Form Container */
+.task-form {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  margin-bottom: var(--space-6);
+}
+
+.task-form-content {
+  padding: var(--space-6);
+}
+
+/* Form Layout */
+.task-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.form-group-half {
+  margin-bottom: 0;
+}
+
+/* Form Elements */
+.task-form .form-input,
+.task-form .form-textarea,
+.task-form .form-select {
+  border: 1px solid var(--border-secondary);
+  transition: all var(--transition-base);
+}
+
+.task-form .form-input:focus,
+.task-form .form-textarea:focus,
+.task-form .form-select:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.task-form .form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Form Actions */
+.task-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-secondary);
+}
+
+.task-form-actions .btn {
+  min-width: 100px;
+}
+
+/* Character Counter for Description */
+.task-form .form-group:has(#task-description) {
+  position: relative;
+}
+
+.task-form .form-group:has(#task-description) .form-help::after {
+  content: attr(data-count);
+  float: right;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+/* Priority Select Styling */
+.task-form #task-priority {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  appearance: none;
+}
+
+/* Date Input Styling */
+.task-form #task-due-date {
+  position: relative;
+}
+
+.task-form #task-due-date::-webkit-calendar-picker-indicator {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'/%3E%3C/svg%3E");
+  background-size: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+
+/* Form Validation States */
+.task-form .form-input.error,
+.task-form .form-textarea.error,
+.task-form .form-select.error {
+  border-color: var(--error);
+}
+
+.task-form .form-input.error:focus,
+.task-form .form-textarea.error:focus,
+.task-form .form-select.error:focus {
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.1);
+}
+
+/* Success State */
+.task-form .form-input.success,
+.task-form .form-textarea.success {
+  border-color: var(--success);
+}
+
+/* Loading State */
+.task-form.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.task-form.loading .btn[type='submit'] {
+  position: relative;
+}
+
+.task-form.loading .btn[type='submit']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+  .task-form-content {
+    padding: var(--space-4);
+  }
+
+  .task-form-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .task-form-actions {
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+  }
+
+  .task-form-actions .btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .task-form-row {
+    gap: var(--space-3);
+  }
+}
+
+/* Enhanced Focus Management */
+.task-form .form-input:focus-visible,
+.task-form .form-textarea:focus-visible,
+.task-form .form-select:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .task-form .form-input,
+  .task-form .form-textarea,
+  .task-form .form-select {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .task-form {
+    border: 1px solid var(--text-primary);
+  }
+
+  .task-form .form-input,
+  .task-form .form-textarea,
+  .task-form .form-select {
+    border-width: 2px;
+  }
+}
+
+/* Dark Mode Support (if implemented later) */
+@media (prefers-color-scheme: dark) {
+  .task-form {
+    background-color: var(--gray-800);
+    color: var(--gray-100);
+  }
+}
